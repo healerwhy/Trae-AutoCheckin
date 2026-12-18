@@ -2,7 +2,7 @@ name: Trae AutoCheckin Daily
 
 on:
   schedule:
-    - cron: '23 16 * * *'  # 北京时间 00:23
+    - cron: '0 0 * * *'  # 北京时间 08:00
   workflow_dispatch:
 
 concurrency:
