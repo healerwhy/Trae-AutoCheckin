@@ -1598,7 +1598,8 @@ def main():
     # 逐账号明细也打到终端：只看汇总框时「失败 1」看不出原因，排障必须先能看到它
     for r in results:
         print('%s [%s] %s：%s' % (r['icon'], r['status'], r['name'], r['detail']))
-    push('🤖 Trae SOLO 多账号签到', '\n'.join(out))
+    title = '🤖 Trae签到 ✅%d ☑️%d ⏳%d ❌%d' % (ok_n, already_n, soft_n, fail_n + dead_n)
+    push(title, '\n'.join(out))
 
 
 if __name__ == '__main__':
