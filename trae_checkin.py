@@ -1328,14 +1328,22 @@ def notify_pushplus(title, content):
     if not PLUSPLUS_TOKEN:
         return
     try:
-        req = urllib.request.Request(PUSHPLUS_URL,
-                                    data=json.dumps({'token': PLUSPLUS_TOKEN, 'title': title,
-                                                     'content': content, 'template': 'txt'}).encode('utf-8'),
+        # Server酱 SendKey 以 SCT 开头，自动切换接口
+        if PLUSPLUS_TOKEN.startswith('SCT'):
+            url = 'https://sctapi.ftqq.com/%s.send' % PLUSPLUS_TOKEN
+            payload = json.dumps({'title': title, 'desp': content}).encode('utf-8')
+            label = 'Server酱'
+        else:
+            url = PUSHPLUS_URL
+            payload = json.dumps({'token': PLUSPLUS_TOKEN, 'title': title,
+                                  'content': content, 'template': 'txt'}).encode('utf-8')
+            label = 'PushPlus'
+        req = urllib.request.Request(url, data=payload,
                                     headers={'Content-Type': 'application/json'}, method='POST')
         urllib.request.urlopen(req, timeout=10)
-        print('✅ [PushPlus] 推送成功')
+        print('✅ [%s] 推送成功' % label)
     except Exception as e:
-        print('❌ [PushPlus] 推送失败: %s' % e)
+        print('❌ [PushPlus/Server酱] 推送失败: %s' % e)
 
 
 def notify_telegram(title, text):
